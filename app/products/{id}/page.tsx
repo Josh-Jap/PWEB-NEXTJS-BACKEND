@@ -16,7 +16,7 @@ export default function EditProductPage({ params }: Params) {
   useEffect(() => {
     const fetchDetail = async () => {
       try {
-        const res = await fetch(`/api/products/${id}`);
+        const res = await fetch(`https://backend-api-two-phi.vercel.app/api/products/${id}`);
         const json = await res.json();
         if (json.success) {
           setTitle(json.data.title);
@@ -38,7 +38,7 @@ export default function EditProductPage({ params }: Params) {
   const handleUpdate = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const res = await fetch(`/api/products/${id}`, {
+      const res = await fetch(`https://backend-api-two-phi.vercel.app/api/products/${id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
