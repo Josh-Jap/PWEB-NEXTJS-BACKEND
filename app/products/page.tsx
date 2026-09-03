@@ -21,7 +21,7 @@ export default function ProductsPage() {
     const fetchProducts = async () => {
         try {
             setLoading(true);
-            const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/products`, { cache: 'no-store' });
+            const res = await fetch(`https://backend-api-two-phi.vercel.app/api/products`, { cache: 'no-store' });
             const json = await res.json();
             if (json.success) {
                 setProducts(json.data);
@@ -48,7 +48,7 @@ export default function ProductsPage() {
         }
         try {
             setSubmitting(true);
-            const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/products`, {
+            const res = await fetch(`https://backend-api-two-phi.vercel.app/api/products`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
@@ -81,7 +81,7 @@ export default function ProductsPage() {
     const handleDeleteProduct = async (id: string | number) => {
         if (!confirm('Apakah Anda yakin ingin menghapus produk ini?')) return;
         try {
-            const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/products/${id}`, {
+            const res = await fetch(`https://backend-api-two-phi.vercel.app/api/products/${id}`, {
                 method: 'DELETE',
             });
             const json = await res.json();
